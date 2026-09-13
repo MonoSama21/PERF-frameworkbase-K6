@@ -89,16 +89,16 @@ jobs:
             try { metrics = JSON.parse(fs.readFileSync(summaryPath, 'utf8')).metrics || {}; } catch {}
           }
           const duration = metrics.http_req_duration || {};
-          const requests = metrics.http_reqs || {};
+          const requestMetrics = metrics.http_reqs || {};
           rows.push({
             label: 'TOTAL',
-            samples: requests.count || rows.reduce((total, row) => total + row.samples, 0),
+            samples: requestMetrics.count || rows.reduce((total, row) => total + row.samples, 0),
             average: duration.avg || 0,
             min: duration.min || 0,
             max: duration.max || 0,
             standardDeviation: 0,
             errorPercent: metrics.http_req_failed?.value ? metrics.http_req_failed.value * 100 : 0,
-            throughput: requests.rate || 0,
+            throughput: requestMetrics.rate || 0,
           });
 
           const number = (value) => Number(value || 0).toFixed(2);
@@ -108,7 +108,7 @@ jobs:
 
           const escape = (value) => String(value ?? '').replace(/[&<>\"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[character]));
           const parseValue = (value) => { try { return JSON.parse(value); } catch { return value; } };
-          const requests = [];
+          const requestEntries = [];
           let current = null;
           if (fs.existsSync(logPath)) {
             for (const line of fs.readFileSync(logPath, 'utf8').split(/\r?\n/)) {
@@ -116,31 +116,31 @@ jobs:
               if (!match) continue;
               let message;
               try { message = JSON.parse(`"${match[1]}"`); } catch { message = match[1]; }
-              const start = message.match(/^🚀\s+(.*)$/);
+              const start = message.match(/((?:FLUJO COMUN DE LOGIN)|(?:(?:POST|GET|PUT|DELETE) \/usuarios(?:\/:id)?))/);
               if (start) {
-                if (current) requests.push(current);
+                if (current) requestEntries.push(current);
                 current = { name: start[1], method: '', url: '', headers: {}, body: null, status: null, responseBody: null };
               } else if (current) {
-                const url = message.match(/^🌐 URL:\s*(.*)$/);
-                const method = message.match(/^📌 METHOD:\s*(.*)$/);
-                const headers = message.match(/^📦 HEADERS:\s*(.*)$/);
-                const body = message.match(/^📝 BODY:\s*(.*)$/);
-                const status = message.match(/^📊 STATUS:\s*(\d+)$/);
-                const response = message.match(/^📥 RESPONSE BODY:\s*(.*)$/);
+                const url = message.match(/URL:\s*(.*)$/);
+                const method = message.match(/METHOD:\s*(.*)$/);
+                const headers = message.match(/HEADERS:\s*(.*)$/);
+                const body = message.match(/BODY:\s*(.*)$/);
+                const status = message.match(/STATUS:\s*(\d+)$/);
+                const response = message.match(/RESPONSE BODY:\s*(.*)$/);
                 if (url) current.url = url[1].trim();
                 if (method) current.method = method[1].trim();
                 if (headers) current.headers = parseValue(headers[1]);
                 if (body) current.body = parseValue(body[1]);
                 if (status) current.status = Number(status[1]);
-                if (response) { current.responseBody = parseValue(response[1]); requests.push(current); current = null; }
+                if (response) { current.responseBody = parseValue(response[1]); requestEntries.push(current); current = null; }
               }
             }
           }
-          if (current) requests.push(current);
+          if (current) requestEntries.push(current);
 
           const pretty = (value) => escape(typeof value === 'string' ? value : JSON.stringify(value ?? {}, null, 2));
-          const requestRows = requests.map((request, index) => `<li data-index="${index}"><strong>${escape(request.method || '-')}</strong> ${escape(request.name || request.url)}<small>${escape(request.status || '')} | ${escape(request.url)}</small></li>`).join('');
-          const requestData = JSON.stringify(requests).replace(/</g, '\\u003c');
+          const requestRows = requestEntries.map((request, index) => `<li data-index="${index}"><strong>${escape(request.method || '-')}</strong> ${escape(request.name || request.url)}<small>${escape(request.status || '')} | ${escape(request.url)}</small></li>`).join('');
+          const requestData = JSON.stringify(requestEntries).replace(/</g, '\\u003c');
           const treeHtml = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>View Results Tree</title><style>body{margin:0;background:#202124;color:#e8eaed;font:13px Segoe UI,sans-serif}header{padding:16px 20px;border-bottom:1px solid #484a4f}main{display:grid;grid-template-columns:330px 1fr;height:calc(100vh - 58px)}aside{overflow-y:auto;border-right:1px solid #484a4f}ul{list-style:none;margin:0;padding:0}li{padding:11px 14px;border-bottom:1px solid #37383c;cursor:pointer}li:hover,li.active{background:#174ea6}li strong{color:#8ab4f8;margin-right:8px}small{display:block;color:#aeb4bd;margin-top:5px}section{padding:18px;overflow:auto}.box{background:#292a2d;border:1px solid #484a4f;padding:16px;margin-top:12px}pre{white-space:pre-wrap;word-break:break-word;font:12px Consolas,monospace}</style></head><body><header><strong>View Results Tree - Pipeline</strong></header><main><aside><ul id="tree">${requestRows}</ul></aside><section id="detail">Selecciona una petición.</section></main><script>const data=${requestData};const detail=document.getElementById('detail');document.querySelectorAll('li').forEach((item,index)=>item.onclick=()=>{document.querySelectorAll('li').forEach(x=>x.classList.remove('active'));item.classList.add('active');const r=data[index];const p=x=>typeof x==='string'?x:JSON.stringify(x??{},null,2);detail.innerHTML='<h2>'+r.method+' '+r.url+'</h2><div class="box"><h3>Request headers</h3><pre>'+p(r.headers)+'</pre><h3>Request body</h3><pre>'+p(r.body)+'</pre></div><div class="box"><h3>Response: '+r.status+'</h3><pre>'+p(r.responseBody)+'</pre></div>'});if(data.length)document.querySelector('li').click();</script></body></html>`;
           fs.writeFileSync(path.join(reportDir, 'view-results-tree.html'), treeHtml, 'utf8');
           console.log(`Reportes generados en ${reportDir}`);
