@@ -1,11 +1,9 @@
 import { login } from './1_login.js';
 
 export default function () {
-    const username = 'emilys';
-    const password = 'emilyspass';
+    const email = 'fulano@qa.com';
+    const password = 'teste';
 
-    const response = login(username, password);
-
-    console.log(`Token: ${response.accessToken}`);
-    return response.accessToken;
+    const response = login(email, password);
+    return response.authorization;
 }

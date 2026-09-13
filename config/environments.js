@@ -1,6 +1,6 @@
 const ENVIRONMENTS = {
   DEV: {
-    baseUrl: 'https://dummyjson.com',
+    baseUrl: 'https://serverest.dev',
     apiUrl: 'http://localhost:3000/api',
   },
   QA: {

@@ -1,0 +1,40 @@
+name: K6 Runner - Team A CRUD
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+  k6-load-test:
+    name: Ejecutar runner.js con k6
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Ejecutar prueba de carga
+        run: |
+          k6 run \
+            --env ENV=DEV \
+            --env SCENARIO=secuencial \
+            --summary-export=summary.json \
+            squads/Team_A/features/JIRA-001-FlujoCRUD/runner.js
+
+      - name: Subir resumen de resultados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-summary
+          path: summary.json
+          if-no-files-found: warn
