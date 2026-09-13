@@ -25,16 +25,95 @@ jobs:
 
       - name: Ejecutar prueba de carga
         run: |
+          mkdir -p target/report
           k6 run \
             --env ENV=DEV \
             --env SCENARIO=secuencial \
-            --summary-export=summary.json \
+            --summary-export=target/summary.json \
+            --out json=target/k6-results.json \
             squads/Team_A/features/JIRA-001-FlujoCRUD/runner.js
 
-      - name: Subir resumen de resultados
+      - name: Generar Summary Report HTML
+        if: always()
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+
+          const target = path.join(process.cwd(), 'target');
+          const reportDir = path.join(target, 'report');
+          const resultsPath = path.join(target, 'k6-results.json');
+          const summaryPath = path.join(target, 'summary.json');
+          fs.mkdirSync(reportDir, { recursive: true });
+
+          const groups = new Map();
+          if (fs.existsSync(resultsPath)) {
+            for (const line of fs.readFileSync(resultsPath, 'utf8').split(/\r?\n/)) {
+              if (!line.trim()) continue;
+              let point;
+              try { point = JSON.parse(line); } catch { continue; }
+              if (point.metric !== 'http_req_duration' || point.type !== 'Point') continue;
+
+              const data = point.data || {};
+              const tags = data.tags || {};
+              const rawUrl = tags.url || tags.name || 'unknown';
+              const url = rawUrl.replace(/\/usuarios\/[^/?#]+(?=$|[?#])/, '/usuarios/:id');
+              const label = `${tags.method || '-'} ${url}`;
+              const group = groups.get(label) || { label, values: [], errors: 0 };
+              group.values.push(Number(data.value) || 0);
+              if (Number(tags.status) >= 400 || tags.expected_response === 'false') group.errors += 1;
+              groups.set(label, group);
+            }
+          }
+
+          const rows = Array.from(groups.values()).map((group) => {
+            const samples = group.values.length;
+            const average = group.values.reduce((total, value) => total + value, 0) / samples;
+            const variance = group.values.reduce((total, value) => total + ((value - average) ** 2), 0) / samples;
+            return {
+              label: group.label,
+              samples,
+              average,
+              min: Math.min(...group.values),
+              max: Math.max(...group.values),
+              standardDeviation: Math.sqrt(variance),
+              errorPercent: (group.errors / samples) * 100,
+              throughput: samples,
+            };
+          });
+
+          let metrics = {};
+          if (fs.existsSync(summaryPath)) {
+            try { metrics = JSON.parse(fs.readFileSync(summaryPath, 'utf8')).metrics || {}; } catch {}
+          }
+          const duration = metrics.http_req_duration || {};
+          const requests = metrics.http_reqs || {};
+          rows.push({
+            label: 'TOTAL',
+            samples: requests.count || rows.reduce((total, row) => total + row.samples, 0),
+            average: duration.avg || 0,
+            min: duration.min || 0,
+            max: duration.max || 0,
+            standardDeviation: 0,
+            errorPercent: metrics.http_req_failed?.value ? metrics.http_req_failed.value * 100 : 0,
+            throughput: requests.rate || 0,
+          });
+
+          const number = (value) => Number(value || 0).toFixed(2);
+          const tableRows = rows.map((row) => `<tr><td>${row.label}</td><td>${row.samples}</td><td>${number(row.average)}</td><td>${number(row.min)}</td><td>${number(row.max)}</td><td>${number(row.standardDeviation)}</td><td>${number(row.errorPercent)}%</td><td>${number(row.throughput)}</td></tr>`).join('');
+          const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Summary Report</title><style>body{margin:0;background:#202124;color:#e8eaed;font:13px Segoe UI,sans-serif;padding:24px}h1{font-size:20px;font-weight:500}.table{width:100%;border-collapse:collapse;background:#292a2d}.table th,.table td{padding:9px 10px;border:1px solid #484a4f;text-align:right;white-space:nowrap}.table th:first-child,.table td:first-child{text-align:left}.table th{background:#303134;color:#aeb4bd;font-weight:500}.table tr:last-child{font-weight:700;background:#303134}</style></head><body><h1>Summary Report</h1><table class="table"><thead><tr><th>Label</th><th># Samples</th><th>Average (ms)</th><th>Min (ms)</th><th>Max (ms)</th><th>Std. Dev. (ms)</th><th>Error %</th><th>Throughput</th></tr></thead><tbody>${tableRows}</tbody></table></body></html>`;
+          fs.writeFileSync(path.join(reportDir, 'summary-report.html'), html, 'utf8');
+          fs.copyFileSync(path.join(reportDir, 'live.html'), path.join(reportDir, 'view-results-tree.html'));
+          console.log(`Reportes generados en ${reportDir}`);
+          NODE
+
+      - name: Subir reportes HTML y resultados
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: k6-summary
-          path: summary.json
+          name: k6-html-reports
+          path: |
+            target/report
+            target/summary.json
+            target/k6-results.json
           if-no-files-found: warn

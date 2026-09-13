@@ -1,0 +1,495 @@
+[stdout] /\      Grafana   /‾‾/
+[stdout] /\  /  \     |\  __   /  /
+[stdout] /  \/    \    | |/ /  /   ‾‾\
+[stdout] /          \   |   (  |  (‾)  |
+[stdout] / __________ \  |_|\_\  \_____/
+[stdout] execution: local
+[stdout] script: C:\Users\Yrvin PS\Desktop\DEVQORA\PERF-frameworkbase-K6\squads\Team_A\features\JIRA-001-FlujoCRUD\runner.js
+[stdout] output: json (C:\Users\Yrvin PS\Desktop\DEVQORA\PERF-frameworkbase-K6\target\k6-results.json)
+[stdout] scenarios: (100.00%) 1 scenario, 1 max VUs, 40s max duration (incl. graceful stop):
+[stdout] * secuencial: 1 looping VUs for 10s (gracefulStop: 30s)
+[stderr] time="2026-09-13T16:44:14-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:14-05:00" level=info msg="🚀 FLUJO COMUN DE LOGIN" source=console
+[stderr] time="2026-09-13T16:44:14-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:14-05:00" level=info msg="🌐 URL:   https://serverest.dev/login" source=console
+[stderr] time="2026-09-13T16:44:14-05:00" level=info msg="📌 METHOD: POST" source=console
+[stderr] time="2026-09-13T16:44:14-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\"}" source=console
+[stderr] time="2026-09-13T16:44:14-05:00" level=info msg="📝 BODY: {\"email\":\"fulano@qa.com\",\"password\":\"teste\"}" source=console
+[stderr] time="2026-09-13T16:44:14-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Login realizado com sucesso\",\"authorization\":\"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzg5MzM1ODU2LCJleHAiOjE3ODkzMzY0NTZ9.HyL5cCfq09Yl1U6fbFlbgkW-UynX9odH_uJCzHfgXX4\"}" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzg5MzM1ODU2LCJleHAiOjE3ODkzMzY0NTZ9.HyL5cCfq09Yl1U6fbFlbgkW-UynX9odH_uJCzHfgXX4" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="🚀 POST /usuarios" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="📌 METHOD: POST" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="📝 BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdacb_rn0kkd6x@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\"}" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stdout] running (01.0s), 1/1 VUs, 0 complete and 0 interrupted iterations
+[stdout] secuencial   [  10% ] 1 VUs  01.0s/10s
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="📊 STATUS: 201" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Cadastro realizado com sucesso\",\"_id\":\"OSZJ557ygasHQylt\"}" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="🆔 ID GUARDADO: OSZJ557ygasHQylt" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="🚀 GET /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/OSZJ557ygasHQylt" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="📌 METHOD: GET" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:15-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📥 RESPONSE BODY: {\"email\":\"user_mu0cdacb_rn0kkd6x@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\",\"_id\":\"OSZJ557ygasHQylt\",\"nome\":\"Fulano da Silva\"}" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="🆔 ID GUARDADO: OSZJ557ygasHQylt" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="🚀 PUT /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/OSZJ557ygasHQylt" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📌 METHOD: PUT" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📝 BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdasg_l80t5950@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\"}" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Registro alterado com sucesso\"}" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="🆔 ID USADO: OSZJ557ygasHQylt" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="🚀 DELETE /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/OSZJ557ygasHQylt" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📌 METHOD: DELETE" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Registro excluído com sucesso\"}" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="🆔 ID ELIMINADO: OSZJ557ygasHQylt" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="🚀 FLUJO COMUN DE LOGIN" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="🌐 URL:   https://serverest.dev/login" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📌 METHOD: POST" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\"}" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📝 BODY: {\"email\":\"fulano@qa.com\",\"password\":\"teste\"}" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stdout] running (02.0s), 1/1 VUs, 1 complete and 0 interrupted iterations
+[stdout] secuencial   [  20% ] 1 VUs  02.0s/10s
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Login realizado com sucesso\",\"authorization\":\"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzg5MzM1ODU4LCJleHAiOjE3ODkzMzY0NTh9.WlAO1dzAI0wHY7NUQLBesM-nbYxWSgVbBaixbS__XE0\"}" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzg5MzM1ODU4LCJleHAiOjE3ODkzMzY0NTh9.WlAO1dzAI0wHY7NUQLBesM-nbYxWSgVbBaixbS__XE0" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="🚀 POST /usuarios" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📌 METHOD: POST" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="📝 BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdbfa_8s9oca18@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\"}" source=console
+[stderr] time="2026-09-13T16:44:16-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📊 STATUS: 201" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Cadastro realizado com sucesso\",\"_id\":\"0jzi9Gytt9bNWNeC\"}" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="🆔 ID GUARDADO: 0jzi9Gytt9bNWNeC" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="🚀 GET /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/0jzi9Gytt9bNWNeC" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📌 METHOD: GET" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📥 RESPONSE BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdbfa_8s9oca18@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\",\"_id\":\"0jzi9Gytt9bNWNeC\"}" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="🆔 ID GUARDADO: 0jzi9Gytt9bNWNeC" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="🚀 PUT /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/0jzi9Gytt9bNWNeC" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📌 METHOD: PUT" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📝 BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdbux_8ox7ygwy@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\"}" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Registro alterado com sucesso\"}" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="🆔 ID USADO: 0jzi9Gytt9bNWNeC" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="🚀 DELETE /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/0jzi9Gytt9bNWNeC" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📌 METHOD: DELETE" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:17-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stdout] running (03.0s), 1/1 VUs, 1 complete and 0 interrupted iterations
+[stdout] secuencial   [  30% ] 1 VUs  03.0s/10s
+[stdout] running (04.0s), 1/1 VUs, 2 complete and 0 interrupted iterations
+[stdout] secuencial   [  40% ] 1 VUs  04.0s/10s
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Registro excluído com sucesso\"}" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="🆔 ID ELIMINADO: 0jzi9Gytt9bNWNeC" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="🚀 FLUJO COMUN DE LOGIN" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="🌐 URL:   https://serverest.dev/login" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📌 METHOD: POST" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\"}" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📝 BODY: {\"email\":\"fulano@qa.com\",\"password\":\"teste\"}" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Login realizado com sucesso\",\"authorization\":\"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzg5MzM1ODU5LCJleHAiOjE3ODkzMzY0NTl9.-Gg-QZ7MbUoBGYK4vLEt53RvXSvFIAMHWfWhC0PcHa4\"}" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzg5MzM1ODU5LCJleHAiOjE3ODkzMzY0NTl9.-Gg-QZ7MbUoBGYK4vLEt53RvXSvFIAMHWfWhC0PcHa4" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="🚀 POST /usuarios" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📌 METHOD: POST" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📝 BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdcln_g9jnro9c@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\"}" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📊 STATUS: 201" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Cadastro realizado com sucesso\",\"_id\":\"OPNvIK3sTULcbxBx\"}" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="🆔 ID GUARDADO: OPNvIK3sTULcbxBx" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="🚀 GET /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/OPNvIK3sTULcbxBx" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📌 METHOD: GET" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:18-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stdout] running (05.1s), 1/1 VUs, 3 complete and 0 interrupted iterations
+[stdout] secuencial   [  51% ] 1 VUs  05.1s/10s
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📥 RESPONSE BODY: {\"email\":\"user_mu0cdcln_g9jnro9c@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\",\"_id\":\"OPNvIK3sTULcbxBx\",\"nome\":\"Fulano da Silva\"}" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="🆔 ID GUARDADO: OPNvIK3sTULcbxBx" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="🚀 PUT /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/OPNvIK3sTULcbxBx" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📌 METHOD: PUT" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📝 BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdd4n_8e403xhu@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\"}" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Registro alterado com sucesso\"}" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="🆔 ID USADO: OPNvIK3sTULcbxBx" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="🚀 DELETE /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/OPNvIK3sTULcbxBx" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📌 METHOD: DELETE" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Registro excluído com sucesso\"}" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="🆔 ID ELIMINADO: OPNvIK3sTULcbxBx" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="🚀 FLUJO COMUN DE LOGIN" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="🌐 URL:   https://serverest.dev/login" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📌 METHOD: POST" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\"}" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="📝 BODY: {\"email\":\"fulano@qa.com\",\"password\":\"teste\"}" source=console
+[stderr] time="2026-09-13T16:44:19-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Login realizado com sucesso\",\"authorization\":\"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzg5MzM1ODYxLCJleHAiOjE3ODkzMzY0NjF9.IXyzHv1U9URqOgjQI9s90oUL0P0pjFWYmikR4M03tck\"}" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzg5MzM1ODYxLCJleHAiOjE3ODkzMzY0NjF9.IXyzHv1U9URqOgjQI9s90oUL0P0pjFWYmikR4M03tck" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="🚀 POST /usuarios" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📌 METHOD: POST" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📝 BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cddyf_n5lda8t3@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\"}" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📊 STATUS: 201" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Cadastro realizado com sucesso\",\"_id\":\"LlBm8xZlqRWrRkwU\"}" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="🆔 ID GUARDADO: LlBm8xZlqRWrRkwU" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="🚀 GET /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/LlBm8xZlqRWrRkwU" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📌 METHOD: GET" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stdout] running (06.0s), 1/1 VUs, 3 complete and 0 interrupted iterations
+[stdout] secuencial   [  60% ] 1 VUs  06.0s/10s
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📥 RESPONSE BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cddyf_n5lda8t3@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\",\"_id\":\"LlBm8xZlqRWrRkwU\"}" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="🆔 ID GUARDADO: LlBm8xZlqRWrRkwU" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="🚀 PUT /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/LlBm8xZlqRWrRkwU" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📌 METHOD: PUT" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="📝 BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdefe_zi67f18l@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\"}" source=console
+[stderr] time="2026-09-13T16:44:20-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Registro alterado com sucesso\"}" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="🆔 ID USADO: LlBm8xZlqRWrRkwU" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="🚀 DELETE /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/LlBm8xZlqRWrRkwU" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📌 METHOD: DELETE" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Registro excluído com sucesso\"}" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="🆔 ID ELIMINADO: LlBm8xZlqRWrRkwU" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="🚀 FLUJO COMUN DE LOGIN" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="🌐 URL:   https://serverest.dev/login" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📌 METHOD: POST" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\"}" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📝 BODY: {\"email\":\"fulano@qa.com\",\"password\":\"teste\"}" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Login realizado com sucesso\",\"authorization\":\"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzg5MzM1ODYyLCJleHAiOjE3ODkzMzY0NjJ9.XSt2aE7XdMhHfrVrc8ij-8fgJSvXQTUxt9jbBxcejhY\"}" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzg5MzM1ODYyLCJleHAiOjE3ODkzMzY0NjJ9.XSt2aE7XdMhHfrVrc8ij-8fgJSvXQTUxt9jbBxcejhY" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="🚀 POST /usuarios" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📌 METHOD: POST" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📝 BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdf2d_k05c6rp1@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\"}" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stdout] running (07.0s), 1/1 VUs, 4 complete and 0 interrupted iterations
+[stdout] secuencial   [  70% ] 1 VUs  07.0s/10s
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📊 STATUS: 201" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Cadastro realizado com sucesso\",\"_id\":\"f5lc0auyIWiysH2k\"}" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="🆔 ID GUARDADO: f5lc0auyIWiysH2k" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="🚀 GET /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/f5lc0auyIWiysH2k" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📌 METHOD: GET" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:21-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📥 RESPONSE BODY: {\"_id\":\"f5lc0auyIWiysH2k\",\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdf2d_k05c6rp1@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\"}" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="🆔 ID GUARDADO: f5lc0auyIWiysH2k" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="🚀 PUT /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/f5lc0auyIWiysH2k" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📌 METHOD: PUT" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📝 BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdfhc_en5aiqd4@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\"}" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Registro alterado com sucesso\"}" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="🆔 ID USADO: f5lc0auyIWiysH2k" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="🚀 DELETE /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/f5lc0auyIWiysH2k" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📌 METHOD: DELETE" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Registro excluído com sucesso\"}" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="🆔 ID ELIMINADO: f5lc0auyIWiysH2k" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="🚀 FLUJO COMUN DE LOGIN" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="🌐 URL:   https://serverest.dev/login" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📌 METHOD: POST" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\"}" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="📝 BODY: {\"email\":\"fulano@qa.com\",\"password\":\"teste\"}" source=console
+[stderr] time="2026-09-13T16:44:22-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stdout] running (08.0s), 1/1 VUs, 5 complete and 0 interrupted iterations
+[stdout] secuencial   [  80% ] 1 VUs  08.0s/10s
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Login realizado com sucesso\",\"authorization\":\"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzg5MzM1ODY0LCJleHAiOjE3ODkzMzY0NjR9.WvreXxO8wpEjIG3y5fFdrsL4N9rFJQzwr1IV6SdOVAE\"}" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzg5MzM1ODY0LCJleHAiOjE3ODkzMzY0NjR9.WvreXxO8wpEjIG3y5fFdrsL4N9rFJQzwr1IV6SdOVAE" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="🚀 POST /usuarios" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📌 METHOD: POST" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📝 BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdg4b_mkm8fh86@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\"}" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📊 STATUS: 201" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Cadastro realizado com sucesso\",\"_id\":\"dSlWLySzPrRrabgt\"}" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="🆔 ID GUARDADO: dSlWLySzPrRrabgt" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="🚀 GET /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/dSlWLySzPrRrabgt" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📌 METHOD: GET" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📥 RESPONSE BODY: {\"administrador\":\"true\",\"_id\":\"dSlWLySzPrRrabgt\",\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdg4b_mkm8fh86@qa.com.br\",\"password\":\"teste\"}" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="🆔 ID GUARDADO: dSlWLySzPrRrabgt" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="🚀 PUT /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/dSlWLySzPrRrabgt" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📌 METHOD: PUT" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📝 BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdgk2_7trnzxmk@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\"}" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stdout] running (09.0s), 1/1 VUs, 5 complete and 0 interrupted iterations
+[stdout] secuencial   [  90% ] 1 VUs  09.0s/10s
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Registro alterado com sucesso\"}" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="🆔 ID USADO: dSlWLySzPrRrabgt" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="🚀 DELETE /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/dSlWLySzPrRrabgt" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📌 METHOD: DELETE" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:23-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Registro excluído com sucesso\"}" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="🆔 ID ELIMINADO: dSlWLySzPrRrabgt" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="🚀 FLUJO COMUN DE LOGIN" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="🌐 URL:   https://serverest.dev/login" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📌 METHOD: POST" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\"}" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📝 BODY: {\"email\":\"fulano@qa.com\",\"password\":\"teste\"}" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Login realizado com sucesso\",\"authorization\":\"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzg5MzM1ODY1LCJleHAiOjE3ODkzMzY0NjV9.pXc6omNTkfqWbfDvmvDIYss7FGP8VNZ0Yny72Kyggno\"}" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzg5MzM1ODY1LCJleHAiOjE3ODkzMzY0NjV9.pXc6omNTkfqWbfDvmvDIYss7FGP8VNZ0Yny72Kyggno" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="🚀 POST /usuarios" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📌 METHOD: POST" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📝 BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdh7f_t44wa4ui@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\"}" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📊 STATUS: 201" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Cadastro realizado com sucesso\",\"_id\":\"C2fUQYZeafmCfScJ\"}" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="🆔 ID GUARDADO: C2fUQYZeafmCfScJ" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="🚀 GET /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/C2fUQYZeafmCfScJ" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📌 METHOD: GET" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stdout] running (10.0s), 1/1 VUs, 6 complete and 0 interrupted iterations
+[stdout] secuencial   [ 100% ] 1 VUs  10.0s/10s
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📥 RESPONSE BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdh7f_t44wa4ui@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\",\"_id\":\"C2fUQYZeafmCfScJ\"}" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="🆔 ID GUARDADO: C2fUQYZeafmCfScJ" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="🚀 PUT /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/C2fUQYZeafmCfScJ" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📌 METHOD: PUT" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="📝 BODY: {\"nome\":\"Fulano da Silva\",\"email\":\"user_mu0cdhmx_gseekpd9@qa.com.br\",\"password\":\"teste\",\"administrador\":\"true\"}" source=console
+[stderr] time="2026-09-13T16:44:24-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Registro alterado com sucesso\"}" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="🆔 ID USADO: C2fUQYZeafmCfScJ" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="🚀 DELETE /usuarios/:id" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="🌐 URL:   https://serverest.dev/usuarios/C2fUQYZeafmCfScJ" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="📌 METHOD: DELETE" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="📦 HEADERS: {\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer ***\"}" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="────────────────────────────────────────────────────────────────────────────────────────────────────" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="📥 RESPONSE" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="📊 STATUS: 200" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="📥 RESPONSE BODY: {\"message\":\"Registro excluído com sucesso\"}" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="🆔 ID ELIMINADO: C2fUQYZeafmCfScJ" source=console
+[stderr] time="2026-09-13T16:44:25-05:00" level=info msg="════════════════════════════════════════════════════════════════════════════════════════════════════" source=console
+[stdout] █ TOTAL RESULTS
+[stdout] checks_total.......: 35      3.250142/s
+[stdout] checks_succeeded...: 100.00% 35 out of 35
+[stdout] checks_failed......: 0.00%   0 out of 35
+[stdout] ✓ Login successful
+[stdout] ✓ User created successfully
+[stdout] ✓ User retrieved successfully
+[stdout] ✓ User updated successfully
+[stdout] ✓ User deleted successfully
+[stdout] HTTP
+[stdout] http_req_duration..............: avg=289.45ms min=267.51ms med=275.67ms max=397.2ms p(90)=328.19ms p(95)=363.91ms
+[stdout] { expected_response:true }...: avg=289.45ms min=267.51ms med=275.67ms max=397.2ms p(90)=328.19ms p(95)=363.91ms
+[stdout] http_req_failed................: 0.00% 0 out of 35
+[stdout] http_reqs......................: 35    3.250142/s
+[stdout] EXECUTION
+[stdout] iteration_duration.............: avg=1.53s    min=1.36s    med=1.45s    max=1.9s    p(90)=1.79s    p(95)=1.85s
+[stdout] iterations.....................: 7     0.650028/s
+[stdout] vus............................: 1     min=1       max=1
+[stdout] vus_max........................: 1     min=1       max=1
+[stdout] NETWORK
+[stdout] data_received..................: 17 kB 1.6 kB/s
+[stdout] data_sent......................: 10 kB 967 B/s
+[stdout] running (10.8s), 0/1 VUs, 7 complete and 0 interrupted iterations
+[stdout] secuencial ✓ [ 100% ] 1 VUs  10s

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>k6 View Results Tree</title>
+  <style>
+    :root { color-scheme: dark; --bg: #202124; --panel: #292a2d; --line: #484a4f; --text: #e8eaed; --muted: #aeb4bd; --blue: #8ab4f8; --green: #81c995; --red: #f28b82; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 13px "Segoe UI", sans-serif; }
+    header { height: 52px; padding: 8px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    h1 { margin: 0; font-size: 17px; font-weight: 500; }
+    #status { color: var(--muted); }
+    main { display: grid; grid-template-columns: 330px 1fr; height: calc(100vh - 52px); min-height: 0; }
+    aside { border-right: 1px solid var(--line); min-height: 0; overflow-y: auto; overflow-x: hidden; }
+    .list-title { padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+    #tree { list-style: none; padding: 0; margin: 0; }
+    #tree li { padding: 11px 14px; border-bottom: 1px solid #37383c; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+    #tree li:hover { background: #303134; }
+    #tree li.active { background: #174ea6; border-left: 3px solid var(--blue); padding-left: 11px; }
+    #tree li.pending { border-left: 3px solid #fbbc04; padding-left: 11px; }
+    .request-line { display: flex; gap: 9px; align-items: center; }
+    .method { min-width: 52px; font-weight: 700; color: var(--blue); }
+    .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meta { color: var(--muted); margin-top: 5px; font-size: 11px; }
+    .ok { color: var(--green); } .fail { color: var(--red); }
+    section { min-width: 0; padding: 14px 18px; overflow: auto; }
+    .empty { color: var(--muted); padding: 30px 4px; }
+    .summary { display: flex; gap: 22px; padding: 10px 0 15px; color: var(--muted); }
+    .summary strong { color: var(--text); }
+    .tabs { display: flex; border-bottom: 1px solid var(--line); }
+    .tab { padding: 9px 14px; border: 1px solid transparent; cursor: pointer; color: var(--muted); }
+    .tab.active { border: 1px solid var(--line); border-bottom-color: var(--panel); background: var(--panel); color: var(--text); margin-bottom: -1px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-top: 0; min-height: 420px; padding: 16px; }
+    .view-tabs { display: flex; margin-left: auto; gap: 4px; }
+    .view-tab { border: 1px solid transparent; background: transparent; color: var(--muted); padding: 7px 12px; cursor: pointer; border-radius: 4px; }
+    .view-tab.active, .view-tab:hover { border-color: var(--line); background: var(--panel); color: var(--text); }
+    .report-view { min-width: 0; min-height: 0; padding: 18px; overflow: auto; }
+    .report-title { margin: 0 0 16px; font-size: 16px; font-weight: 500; }
+    .report-table { width: 100%; border-collapse: collapse; background: var(--panel); }
+    .report-table th, .report-table td { padding: 8px 10px; border: 1px solid var(--line); text-align: right; white-space: nowrap; }
+    .report-table th:first-child, .report-table td:first-child { text-align: left; }
+    .report-table th { background: #303134; color: var(--muted); font-weight: 500; }
+    .report-table tr:last-child { font-weight: 700; background: #303134; }
+    .report-empty { color: var(--muted); padding: 24px 0; }
+    pre { margin: 0; white-space: pre-wrap; word-break: break-word; color: #d7dee8; font: 12px Consolas, monospace; }
+    @media (max-width: 800px) { main { grid-template-columns: 1fr; } aside { max-height: 280px; border-right: 0; border-bottom: 1px solid var(--line); } }
+  </style>
+</head>
+<body>
+  <header><h1>k6 Test Results</h1><nav class="view-tabs"><button class="view-tab active" data-view="tree-view">View Results Tree</button><button class="view-tab" data-view="summary-view">Summary Report</button></nav><div id="status">Conectando...</div></header>
+  <main id="tree-view">
+    <aside><div class="list-title">Requests enviados</div><ul id="tree"></ul></aside>
+    <section id="detail"><div class="empty">Selecciona una petición para ver sus datos.</div></section>
+  </main>
+  <section id="summary-view" class="report-view" hidden><h2 class="report-title">Summary Report</h2><div id="summary-content" class="report-empty">El resumen aparecerá cuando termine la prueba.</div></section>
+  <script>
+    const tree = document.getElementById('tree');
+    const detail = document.getElementById('detail');
+    const status = document.getElementById('status');
+    const summaryContent = document.getElementById('summary-content');
+    const items = [];
+    let selected = -1;
+
+    function pretty(value) {
+      if (value === null || value === undefined || value === '') return '(vacío)';
+      return typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+    }
+
+    function renderDetail(item) {
+      detail.innerHTML = `<div class="summary"><span>Method: <strong>${item.method || '-'}</strong></span><span>Status: <strong class="${item.status >= 200 && item.status < 400 ? 'ok' : 'fail'}">${item.status || '-'}</strong></span><span>URL: <strong>${item.url || '-'}</strong></span></div><div class="tabs"><div class="tab active" data-panel="request">Request</div><div class="tab" data-panel="response">Response data</div></div><div class="panel" id="request"><h3>Request headers</h3><pre>${pretty(item.headers)}</pre><h3>Request body</h3><pre>${pretty(item.body)}</pre></div><div class="panel" id="response" hidden><h3>Response status</h3><pre>${item.status || '-'}</pre><h3>Response body</h3><pre>${pretty(item.responseBody)}</pre></div>`;
+      detail.querySelectorAll('.tab').forEach((tab) => tab.addEventListener('click', () => { detail.querySelectorAll('.tab').forEach((entry) => entry.classList.remove('active')); detail.querySelectorAll('.panel').forEach((panel) => panel.hidden = true); tab.classList.add('active'); detail.querySelector('#' + tab.dataset.panel).hidden = false; }));
+    }
+
+    function selectRequest(index) {
+      selected = index;
+      document.querySelectorAll('#tree li').forEach((entry, entryIndex) => entry.classList.toggle('active', entryIndex === index));
+      renderDetail(items[index]);
+    }
+
+    function addRequest(item) {
+      const wasFollowingLatest = selected === -1 || selected === items.length - 1;
+      items.push(item);
+      const index = items.length - 1;
+      const li = document.createElement('li');
+      const successful = item.status >= 200 && item.status < 400;
+      li.className = successful ? '' : 'pending';
+      li.innerHTML = `<div class="request-line"><span class="method">${item.method || '-'}</span><span class="name">${item.name || item.url}</span></div><div class="meta ${successful ? 'ok' : 'fail'}">${item.status || 'pending'} | ${item.url || ''}</div>`;
+      li.addEventListener('click', () => selectRequest(index));
+      tree.appendChild(li);
+      if (wasFollowingLatest) selectRequest(index);
+    }
+
+    function formatNumber(value) { return Number(value || 0).toFixed(2); }
+
+    function renderSummary(report) {
+      summaryContent.innerHTML = `<table class="report-table"><thead><tr><th>Label</th><th># Samples</th><th>Average (ms)</th><th>Min (ms)</th><th>Max (ms)</th><th>Std. Dev. (ms)</th><th>Error %</th><th>Throughput</th></tr></thead><tbody>${report.rows.map((row) => `<tr><td>${row.label}</td><td>${row.samples}</td><td>${formatNumber(row.average)}</td><td>${formatNumber(row.min)}</td><td>${formatNumber(row.max)}</td><td>${formatNumber(row.standardDeviation)}</td><td>${formatNumber(row.errorPercent)}%</td><td>${formatNumber(row.throughput)}</td></tr>`).join('')}</tbody></table>`;
+    }
+
+    document.querySelectorAll('.view-tab').forEach((tab) => tab.addEventListener('click', () => { document.querySelectorAll('.view-tab').forEach((entry) => entry.classList.remove('active')); tab.classList.add('active'); document.getElementById('tree-view').hidden = tab.dataset.view !== 'tree-view'; document.getElementById('summary-view').hidden = tab.dataset.view !== 'summary-view'; }));
+
+    const events = new EventSource('/events');
+    events.onopen = () => status.textContent = 'Conectado';
+    events.onerror = () => status.textContent = 'Reconectando...';
+    events.onmessage = (event) => { const payload = JSON.parse(event.data); if (payload.type === 'request') addRequest(payload.data); if (payload.type === 'summary') renderSummary(payload.data); if (payload.type === 'status') status.textContent = payload.data; if (payload.type === 'done') status.textContent = payload.code === 0 ? 'Prueba finalizada correctamente' : 'Prueba finalizada con errores'; if (payload.type === 'error') status.textContent = 'Error: ' + payload.data; };
+  </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+{
+    "metrics": {
+        "vus_max": {
+            "value": 1,
+            "min": 1,
+            "max": 1
+        },
+        "data_sent": {
+            "count": 10415,
+            "rate": 967.1492504630454
+        },
+        "http_req_blocked": {
+            "p(95)": 0,
+            "avg": 11.315157142857144,
+            "min": 0,
+            "med": 0,
+            "max": 396.0305,
+            "p(90)": 0
+        },
+        "http_req_sending": {
+            "p(90)": 2.9841800000000007,
+            "p(95)": 22.247259999999972,
+            "avg": 4.886497142857142,
+            "min": 0,
+            "med": 0.566,
+            "max": 101.4811
+        },
+        "http_reqs": {
+            "count": 35,
+            "rate": 3.250141504196504
+        },
+        "http_req_duration{expected_response:true}": {
+            "med": 275.6754,
+            "max": 397.2061,
+            "p(90)": 328.19872000000004,
+            "p(95)": 363.91383999999994,
+            "avg": 289.4527514285714,
+            "min": 267.5188
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 9.199365714285713,
+            "min": 0,
+            "med": 0,
+            "max": 321.9778
+        },
+        "vus": {
+            "max": 1,
+            "value": 1,
+            "min": 1
+        },
+        "http_req_connecting": {
+            "avg": 2.0095,
+            "min": 0,
+            "med": 0,
+            "max": 70.3325,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_waiting": {
+            "max": 395.1904,
+            "p(90)": 304.37876,
+            "p(95)": 350.0911599999999,
+            "avg": 284.0823085714286,
+            "min": 252.6561,
+            "med": 274.5377
+        },
+        "http_req_receiving": {
+            "max": 6.0621,
+            "p(90)": 1.0878200000000002,
+            "p(95)": 1.774549999999999,
+            "avg": 0.48394571428571437,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 35,
+            "value": 0
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 35,
+            "value": 1
+        },
+        "data_received": {
+            "count": 16929,
+            "rate": 1572.0470149869318
+        },
+        "http_req_duration": {
+            "med": 275.6754,
+            "max": 397.2061,
+            "p(90)": 328.19872000000004,
+            "p(95)": 363.91383999999994,
+            "avg": 289.4527514285714,
+            "min": 267.5188
+        },
+        "iteration_duration": {
+            "max": 1903.0638,
+            "p(90)": 1797.31326,
+            "p(95)": 1850.1885299999997,
+            "avg": 1538.2331285714286,
+            "min": 1360.8708,
+            "med": 1453.7132
+        },
+        "iterations": {
+            "count": 7,
+            "rate": 0.6500283008393007
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "Login successful": {
+                    "passes": 7,
+                    "fails": 0,
+                    "name": "Login successful",
+                    "path": "::Login successful",
+                    "id": "cc680358f55a63942dd1848328ac3933"
+                },
+                "User created successfully": {
+                    "id": "def4e91daba60e595532306040f29ef1",
+                    "passes": 7,
+                    "fails": 0,
+                    "name": "User created successfully",
+                    "path": "::User created successfully"
+                },
+                "User retrieved successfully": {
+                    "fails": 0,
+                    "name": "User retrieved successfully",
+                    "path": "::User retrieved successfully",
+                    "id": "3edf3d7c13c031b66ffde38c5176c790",
+                    "passes": 7
+                },
+                "User updated successfully": {
+                    "passes": 7,
+                    "fails": 0,
+                    "name": "User updated successfully",
+                    "path": "::User updated successfully",
+                    "id": "8fae84a265b0f87c5796b531e9081081"
+                },
+                "User deleted successfully": {
+                    "name": "User deleted successfully",
+                    "path": "::User deleted successfully",
+                    "id": "0568d4498b577d11e2f2cf755e454ed2",
+                    "passes": 7,
+                    "fails": 0
+                }
+            }
+    }
+}
