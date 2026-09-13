@@ -25,13 +25,14 @@ jobs:
 
       - name: Ejecutar prueba de carga
         run: |
+          set -o pipefail
           mkdir -p target/report
           k6 run \
             --env ENV=DEV \
             --env SCENARIO=secuencial \
             --summary-export=target/summary.json \
             --out json=target/k6-results.json \
-            squads/Team_A/features/JIRA-001-FlujoCRUD/runner.js
+            squads/Team_A/features/JIRA-001-FlujoCRUD/runner.js 2>&1 | tee target/live-execution.log
 
       - name: Generar Summary Report HTML
         if: always()
@@ -44,6 +45,7 @@ jobs:
           const reportDir = path.join(target, 'report');
           const resultsPath = path.join(target, 'k6-results.json');
           const summaryPath = path.join(target, 'summary.json');
+          const logPath = path.join(target, 'live-execution.log');
           fs.mkdirSync(reportDir, { recursive: true });
 
           const groups = new Map();
@@ -103,7 +105,44 @@ jobs:
           const tableRows = rows.map((row) => `<tr><td>${row.label}</td><td>${row.samples}</td><td>${number(row.average)}</td><td>${number(row.min)}</td><td>${number(row.max)}</td><td>${number(row.standardDeviation)}</td><td>${number(row.errorPercent)}%</td><td>${number(row.throughput)}</td></tr>`).join('');
           const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Summary Report</title><style>body{margin:0;background:#202124;color:#e8eaed;font:13px Segoe UI,sans-serif;padding:24px}h1{font-size:20px;font-weight:500}.table{width:100%;border-collapse:collapse;background:#292a2d}.table th,.table td{padding:9px 10px;border:1px solid #484a4f;text-align:right;white-space:nowrap}.table th:first-child,.table td:first-child{text-align:left}.table th{background:#303134;color:#aeb4bd;font-weight:500}.table tr:last-child{font-weight:700;background:#303134}</style></head><body><h1>Summary Report</h1><table class="table"><thead><tr><th>Label</th><th># Samples</th><th>Average (ms)</th><th>Min (ms)</th><th>Max (ms)</th><th>Std. Dev. (ms)</th><th>Error %</th><th>Throughput</th></tr></thead><tbody>${tableRows}</tbody></table></body></html>`;
           fs.writeFileSync(path.join(reportDir, 'summary-report.html'), html, 'utf8');
-          fs.copyFileSync(path.join(reportDir, 'live.html'), path.join(reportDir, 'view-results-tree.html'));
+
+          const escape = (value) => String(value ?? '').replace(/[&<>\"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[character]));
+          const parseValue = (value) => { try { return JSON.parse(value); } catch { return value; } };
+          const requests = [];
+          let current = null;
+          if (fs.existsSync(logPath)) {
+            for (const line of fs.readFileSync(logPath, 'utf8').split(/\r?\n/)) {
+              const match = line.match(/\bmsg="(.*)"(?:\s+source=console)?$/);
+              if (!match) continue;
+              let message;
+              try { message = JSON.parse(`"${match[1]}"`); } catch { message = match[1]; }
+              const start = message.match(/^🚀\s+(.*)$/);
+              if (start) {
+                if (current) requests.push(current);
+                current = { name: start[1], method: '', url: '', headers: {}, body: null, status: null, responseBody: null };
+              } else if (current) {
+                const url = message.match(/^🌐 URL:\s*(.*)$/);
+                const method = message.match(/^📌 METHOD:\s*(.*)$/);
+                const headers = message.match(/^📦 HEADERS:\s*(.*)$/);
+                const body = message.match(/^📝 BODY:\s*(.*)$/);
+                const status = message.match(/^📊 STATUS:\s*(\d+)$/);
+                const response = message.match(/^📥 RESPONSE BODY:\s*(.*)$/);
+                if (url) current.url = url[1].trim();
+                if (method) current.method = method[1].trim();
+                if (headers) current.headers = parseValue(headers[1]);
+                if (body) current.body = parseValue(body[1]);
+                if (status) current.status = Number(status[1]);
+                if (response) { current.responseBody = parseValue(response[1]); requests.push(current); current = null; }
+              }
+            }
+          }
+          if (current) requests.push(current);
+
+          const pretty = (value) => escape(typeof value === 'string' ? value : JSON.stringify(value ?? {}, null, 2));
+          const requestRows = requests.map((request, index) => `<li data-index="${index}"><strong>${escape(request.method || '-')}</strong> ${escape(request.name || request.url)}<small>${escape(request.status || '')} | ${escape(request.url)}</small></li>`).join('');
+          const requestData = JSON.stringify(requests).replace(/</g, '\\u003c');
+          const treeHtml = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>View Results Tree</title><style>body{margin:0;background:#202124;color:#e8eaed;font:13px Segoe UI,sans-serif}header{padding:16px 20px;border-bottom:1px solid #484a4f}main{display:grid;grid-template-columns:330px 1fr;height:calc(100vh - 58px)}aside{overflow-y:auto;border-right:1px solid #484a4f}ul{list-style:none;margin:0;padding:0}li{padding:11px 14px;border-bottom:1px solid #37383c;cursor:pointer}li:hover,li.active{background:#174ea6}li strong{color:#8ab4f8;margin-right:8px}small{display:block;color:#aeb4bd;margin-top:5px}section{padding:18px;overflow:auto}.box{background:#292a2d;border:1px solid #484a4f;padding:16px;margin-top:12px}pre{white-space:pre-wrap;word-break:break-word;font:12px Consolas,monospace}</style></head><body><header><strong>View Results Tree - Pipeline</strong></header><main><aside><ul id="tree">${requestRows}</ul></aside><section id="detail">Selecciona una petición.</section></main><script>const data=${requestData};const detail=document.getElementById('detail');document.querySelectorAll('li').forEach((item,index)=>item.onclick=()=>{document.querySelectorAll('li').forEach(x=>x.classList.remove('active'));item.classList.add('active');const r=data[index];const p=x=>typeof x==='string'?x:JSON.stringify(x??{},null,2);detail.innerHTML='<h2>'+r.method+' '+r.url+'</h2><div class="box"><h3>Request headers</h3><pre>'+p(r.headers)+'</pre><h3>Request body</h3><pre>'+p(r.body)+'</pre></div><div class="box"><h3>Response: '+r.status+'</h3><pre>'+p(r.responseBody)+'</pre></div>'});if(data.length)document.querySelector('li').click();</script></body></html>`;
+          fs.writeFileSync(path.join(reportDir, 'view-results-tree.html'), treeHtml, 'utf8');
           console.log(`Reportes generados en ${reportDir}`);
           NODE
 
